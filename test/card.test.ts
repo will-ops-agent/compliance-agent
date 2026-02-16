@@ -26,8 +26,8 @@ describe("buildAgentCard", () => {
 
   it("includes skills", () => {
     const card = buildAgentCard(testConfig, skills);
-    expect(card.skills).toHaveLength(1);
-    expect(card.skills[0].id).toBe("hello");
+    expect(card.skills).toHaveLength(3); // screen-wallet, screen-business, screen-batch
+    expect(card.skills[0].id).toBe("screen-wallet");
   });
 
   it("disables streaming for Lambda compatibility", () => {

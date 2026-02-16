@@ -1,19 +1,42 @@
 import type { AgentSkill } from "@a2a-js/sdk";
 
-// ★ CUSTOMIZE — Define your agent's skills here
 export const skills: AgentSkill[] = [
   {
-    id: "hello",
-    name: "Hello",
+    id: "screen-wallet",
+    name: "Screen Wallet",
     description:
-      "A demo skill that returns a personalized greeting. Costs $0.01 USDC per request via the x402 payment protocol. Use this as a template for building paid agent skills.",
-    tags: ["greeting", "x402", "demo", "template", "payment"],
+      "Screen a wallet address for sanctions, mixer interactions, and risk signals. Returns a risk score (0-1), flags, and evidence. Costs $0.015 USDC per request.",
+    tags: ["compliance", "sanctions", "wallet", "risk", "kyc", "aml", "x402"],
     examples: [
-      "Say hello",
-      "Greet me",
-      "Send a greeting to Alice",
-      "Say hi in a friendly way",
-      "Give me a welcome message",
+      "Screen wallet 0x1234...abcd on Base",
+      "Check if this address is sanctioned",
+      "Get risk score for 0xdef...789",
+      "Is this wallet safe to transact with?",
+    ],
+  },
+  {
+    id: "screen-business",
+    name: "Screen Business",
+    description:
+      "Verify a business entity against sanctions lists and corporate registries. Returns verification status, sanctions check, and corporate data. Costs $0.05 USDC per request.",
+    tags: ["compliance", "kyb", "business", "verification", "sanctions", "x402"],
+    examples: [
+      "Verify Acme Corp in Delaware",
+      "Check if this company is sanctioned",
+      "Get business verification for entity ID 12345",
+      "Is this business safe to work with?",
+    ],
+  },
+  {
+    id: "screen-batch",
+    name: "Batch Screen Wallets",
+    description:
+      "Screen multiple wallet addresses in a single request. Volume discount pricing at $0.01 USDC per address (minimum 50 addresses).",
+    tags: ["compliance", "batch", "bulk", "wallet", "risk", "x402"],
+    examples: [
+      "Screen these 100 wallet addresses",
+      "Bulk compliance check for payout recipients",
+      "Batch risk assessment for LP addresses",
     ],
   },
 ];

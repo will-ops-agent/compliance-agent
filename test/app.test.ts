@@ -8,8 +8,8 @@ const testConfig: Config = {
   network: "eip155:84532",
   rpcUrl: "https://sepolia.base.org",
   facilitatorUrl: "https://x402.org/facilitator",
-  agentName: "Test Agent",
-  agentDescription: "A test agent",
+  agentName: "Compliance Screen Agent",
+  agentDescription: "Pay-per-proof compliance screening",
   agentUrl: "http://localhost:3000",
   port: 3000,
 };
@@ -28,13 +28,26 @@ describe("Hono app routes", () => {
     const res = await app.request("/.well-known/agent-card.json");
     expect(res.status).toBe(200);
     const card = await res.json();
-    expect(card.name).toBe("Test Agent");
-    expect(card.skills).toHaveLength(1);
+    expect(card.name).toBe("Compliance Screen Agent");
+    expect(card.skills.length).toBeGreaterThan(0);
     expect(card.url).toContain("/a2a");
   });
 
-  it("GET /api/hello without payment returns 402", async () => {
-    const res = await app.request("/api/hello");
+  it("POST /api/screen/wallet without payment returns 402", async () => {
+    const res = await app.request("/api/screen/wallet", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ address: "0x1234567890123456789012345678901234567890" }),
+    });
+    expect(res.status).toBe(402);
+  });
+
+  it("POST /api/screen/business without payment returns 402", async () => {
+    const res = await app.request("/api/screen/business", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "Acme Corp", jurisdiction: "US" }),
+    });
     expect(res.status).toBe(402);
   });
 

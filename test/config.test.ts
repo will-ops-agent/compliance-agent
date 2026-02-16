@@ -5,8 +5,11 @@ describe("loadConfig", () => {
   const original = { ...process.env };
 
   beforeEach(() => {
+    // Set minimal required env vars, clear optional ones
     process.env.WALLET_ADDRESS = "0x1234567890abcdef";
     process.env.PRIVATE_KEY = "0xdeadbeef";
+    delete process.env.AGENT_NAME;
+    delete process.env.AGENT_DESCRIPTION;
   });
 
   afterEach(() => {
@@ -23,6 +26,7 @@ describe("loadConfig", () => {
     const config = await loadConfig();
     expect(config.network).toBe("eip155:84532");
     expect(config.port).toBe(3000);
+    // Default when AGENT_NAME not set
     expect(config.agentName).toBe("Hello Agent");
   });
 

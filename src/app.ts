@@ -6,7 +6,7 @@ import { createPaymentMiddleware } from "./payments/x402.js";
 import { createA2ARoutes } from "./a2a/handler.js";
 import { buildAgentCard } from "./agent/card.js";
 import { skills } from "./agent/skills.js";
-import { HelloExecutor } from "./agent/executor.js";
+import { ComplianceExecutor } from "./agent/executor.js";
 import { createMiddleware } from "hono/factory";
 import type { Config } from "./config.js";
 
@@ -28,16 +28,27 @@ export function createApp(config: Config) {
 
   const paymentMiddleware = createPaymentMiddleware(config, [
     {
-      path: "GET /api/hello",
-      price: "$0.01",
-      description: "Hello World greeting",
+      path: "POST /api/screen/wallet",
+      price: "$0.015",
+      description: "Screen wallet address for sanctions and risk",
+    },
+    {
+      path: "POST /api/screen/business",
+      price: "$0.05",
+      description: "Verify business entity against sanctions and registries",
+    },
+    {
+      path: "POST /api/screen/batch",
+      price: "$0.50", // $0.01 × 50 minimum
+      description: "Batch screen wallet addresses (min 50, $0.01 each)",
     },
     {
       path: "POST /a2a",
-      price: "$0.01",
-      description: "A2A task execution",
+      price: "$0.015",
+      description: "A2A compliance task execution",
     },
   ]);
+  
   app.use(
     "/a2a",
     createMiddleware(async (c, next) => {
@@ -51,7 +62,7 @@ export function createApp(config: Config) {
   app.use("/api/*", paymentMiddleware);
 
   const agentCard = buildAgentCard(config, skills);
-  const executor = new HelloExecutor();
+  const executor = new ComplianceExecutor();
   app.route("/", createA2ARoutes(agentCard, executor));
   app.route("/api", api);
 
