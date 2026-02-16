@@ -11,7 +11,7 @@ Instructions for AI coding agents working on this codebase.
 | `npm run build` | Compile TypeScript |
 | `npm run lint` | Typecheck (`tsc --noEmit`) |
 | `npm run deploy` | Build Docker image, push to ECR, terraform apply |
-| `npm run create-wallet` | Generate Ethereum wallet → `.env` + `terraform.tfvars` |
+| `npm run create-wallet -- <function_name>` | Generate Ethereum wallet + set unique `function_name` → `.env` + `terraform.tfvars` |
 | `npm run register` | Register ERC-8004 on-chain identity |
 | `npm run build:lambda` | Build Lambda Docker image locally |
 

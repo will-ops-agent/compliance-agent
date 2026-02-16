@@ -64,10 +64,16 @@ npm install
 ### 2. Create a wallet
 
 ```bash
-npm run create-wallet -- my-agent
+npm run create-wallet -- compliance-agent
 ```
 
-This generates a new Ethereum wallet and writes the address + private key to both `.env` (local dev) and `infra/terraform.tfvars` (Lambda deploy). Both files are gitignored.
+`function_name` is now required. This prevents Lambda/ECR naming collisions across projects.
+
+This generates a new Ethereum wallet and writes:
+- wallet + private key to `.env` (local dev)
+- wallet + private key + `function_name` to `infra/terraform.tfvars` (Lambda deploy)
+
+Both files are gitignored.
 
 > **Next:** Fund the wallet with testnet ETH from a [Base Sepolia faucet](https://www.coinbase.com/faucets/base-ethereum-goerli-faucet).
 
